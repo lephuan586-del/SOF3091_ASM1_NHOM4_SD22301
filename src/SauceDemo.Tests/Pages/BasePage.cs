@@ -32,7 +32,19 @@ namespace SauceDemo.Tests.Pages
 
         public void Click(By locator)
         {
-            var element = WaitVisible(locator);
+            var element = Wait.Until(d =>
+            {
+                try
+                {
+                    var el = d.FindElement(locator);
+                    return (el.Displayed && el.Enabled) ? el : null;
+                }
+                catch (StaleElementReferenceException)
+                {
+                    return null;
+                }
+            })!;
+            ((IJavaScriptExecutor)Driver).ExecuteScript("arguments[0].scrollIntoView({block: 'center'});", element);
             element.Click();
         }
 
