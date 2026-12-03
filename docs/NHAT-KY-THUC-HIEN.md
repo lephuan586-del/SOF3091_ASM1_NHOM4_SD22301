@@ -52,5 +52,12 @@
   - Cải tiến `BasePage.Type` dùng `Ctrl+A` + `Backspace` để xử lý đúng input React khi truyền chuỗi rỗng.
   - Thêm `src/SauceDemo.Tests/Tests/CheckoutExtendedTests.cs` (4 test cases: 3 ca thiếu thông tin + 1 ca kiểm tra Item total `$29.99`, Tax `$2.40`, Total `$32.39` và Back Home).
   - `dotnet test --filter "FullyQualifiedName~CheckoutExtendedTests"`: `Passed: 4, Failed: 0, Duration: 18 s`.
+  - `dotnet test --no-build` toàn bộ: `Passed: 20, Failed: 0, Duration: 1 m 7 s`. Đã merge qua PR #9.
+
+## Giai đoạn 3: Y8 – Git nhánh, Pull Request và mô phỏng Conflict (nhánh `feature/y8-git-conflict`)
+- Tạo 2 nhánh `demo/conflict-a` và `demo/conflict-b` cùng sửa dòng 2 của `screenshots/README.md`.
+- Merge vào `feature/y8-git-conflict` gây xung đột thật (`CONFLICT (content): Merge conflict in screenshots/README.md`).
+- Giải quyết xung đột thủ công, ghi đầy đủ marker và lệnh xử lý tại `docs/git-conflict.md`.
+
 
 
