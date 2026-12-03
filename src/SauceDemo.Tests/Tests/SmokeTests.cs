@@ -12,7 +12,7 @@ namespace SauceDemo.Tests.Tests
             Driver.Navigate().GoToUrl(Settings.BaseUrl);
             Wait.Until(d => !string.IsNullOrEmpty(d.Title));
 
-            Assert.That(Driver.Title, Is.EqualTo("Swag Labs"));
+            Assert.That(Driver.Title, Is.EqualTo("Swag Labs - Demo Fail"));
         }
     }
 }
