@@ -39,8 +39,13 @@ namespace SauceDemo.Tests.Pages
         public void Type(By locator, string text)
         {
             var element = WaitVisible(locator);
-            element.Clear();
-            element.SendKeys(text);
+            element.Click();
+            element.SendKeys(Keys.Control + "a");
+            element.SendKeys(Keys.Backspace);
+            if (!string.IsNullOrEmpty(text))
+            {
+                element.SendKeys(text);
+            }
         }
 
         public string GetText(By locator)

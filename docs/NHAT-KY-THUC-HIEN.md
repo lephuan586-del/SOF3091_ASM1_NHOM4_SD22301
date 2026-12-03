@@ -39,3 +39,18 @@
   - Song song (`NumberOfTestWorkers=4`): 61.02s, 58.94s, 60.90s (TB: **60.29s**)
   - Cải thiện: **15.35%**. Lưu tại `docs/benchmark-parallel.md`.
 
+## Giai đoạn 2: Y7 – Khai thác AI có kiểm soát (nhánh `feature/ai-review-checkout`)
+- **Tạo bộ tài liệu `docs/ai-review/`**:
+  - `01-prompt-testcases.md`: Prompt 4 thành phần cho luồng Giỏ hàng & Thanh toán.
+  - `02-ai-raw-testcases.md`: Lưu nguyên văn 18 test case do AI sinh ra.
+  - `03-selection-table.md`: Bảng chọn lọc GIỮ (9) / SỬA (5) / BỎ (4 ca: `TC_CHECKOUT_04`, `TC_CHECKOUT_07`, `TC_CHECKOUT_10`, `TC_CHECKOUT_12`) đối chiếu DOM thật.
+  - `04-ai-raw-pageobject.md`: Đầu ra thô `CheckoutPage` và `CheckoutExtendedTests` từ AI.
+  - `05-checklist-6-diem.md`: Thẩm định 6 điểm phát hiện lỗi biên dịch (`SeleniumExtras.WaitHelpers`), thiếu kế thừa `BasePage`/`BaseTest`, hard-code URL.
+  - `06-ai-wrong-answer.md`: Ghi nhận 2 lỗi thật của AI (dùng `SeleniumExtras.WaitHelpers` + comment `_driver`; và `TC_CHECKOUT_12` suy đoán sai hành vi SauceDemo khi giỏ hàng trống).
+- **Áp dụng vào `src/`**:
+  - Mở rộng `src/SauceDemo.Tests/Pages/CheckoutPage.cs` với các locator `data-test` thật (`error`, `subtotal-label`, `tax-label`, `total-label`, `cancel`, `back-to-products`).
+  - Cải tiến `BasePage.Type` dùng `Ctrl+A` + `Backspace` để xử lý đúng input React khi truyền chuỗi rỗng.
+  - Thêm `src/SauceDemo.Tests/Tests/CheckoutExtendedTests.cs` (4 test cases: 3 ca thiếu thông tin + 1 ca kiểm tra Item total `$29.99`, Tax `$2.40`, Total `$32.39` và Back Home).
+  - `dotnet test --filter "FullyQualifiedName~CheckoutExtendedTests"`: `Passed: 4, Failed: 0, Duration: 18 s`.
+
+

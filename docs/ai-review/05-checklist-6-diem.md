@@ -1,0 +1,12 @@
+# Checklist thẩm định 6 điểm cho Page Object & Test AI sinh ra (Y7)
+
+Đánh giá bản thô tại `04-ai-raw-pageobject.md`:
+
+| STT | Tiêu chí thẩm định | Kết quả kiểm tra bản thô | Hành động khắc phục trước khi đưa vào `src/` |
+|---|---|---|---|
+| **1** | **Locator có thật trên DOM** | **ĐẠT (cơ bản)** — Các locator `first-name`, `last-name`, `postal-code`, `continue`, `finish`, `h3[data-test='error']`, `summary_subtotal_label`, `summary_tax_label`, `summary_total_label`, `h2.complete-header` đều tồn tại trên DOM thật. | Chuyển các locator `summary_subtotal_label`, `summary_tax_label`, `summary_total_label`, `complete-header` sang `By.CssSelector("[data-test='subtotal-label']")`, `[data-test='tax-label']`, `[data-test='total-label']`, `[data-test='complete-header']` để đồng nhất chuẩn `data-test` của framework. |
+| **2** | **Không `Thread.Sleep`, dùng `WebDriverWait`** | **LỖI BIÊN DỊCH** — Không có `Thread.Sleep`, nhưng dùng `SeleniumExtras.WaitHelpers.ExpectedConditions` (gói NuGet không cài trong `SauceDemo.Tests.csproj`). | Xóa `SeleniumExtras.WaitHelpers`, dùng các hàm `WaitVisible`, `Click`, `Type`, `GetText` kế thừa từ `BasePage`. |
+| **3** | **Assert đúng nghiệp vụ** | **ĐẠT** — Chuỗi lỗi `Error: First Name is required`, `Last Name is required`, `Postal Code is required`, và tính toán `Item total: $29.99`, `Tax: $2.40`, `Total: $32.39` khớp 100% DOM thật. | Dùng `Assert.That(..., Is.EqualTo(...))` / `Does.Contain(...)` chuẩn NUnit thay cho `Assert.AreEqual` / `StringAssert.Contains`. |
+| **4** | **Đúng chuẩn framework** | **CHƯA ĐẠT** — `CheckoutPage` không kế thừa `BasePage`; `CheckoutExtendedTests` không kế thừa `BaseTest`, tự tạo `_driver` (để comment -> `NullReferenceException`), tự gọi `_driver.Navigate().Refresh()` trong test. | Mở rộng `CheckoutPage : BasePage` hiện có; `CheckoutExtendedTests : BaseTest` dùng `Settings.BaseUrl`, `LoginPage`, `InventoryPage`, `CartPage`, `CheckoutPage`. |
+| **5** | **Dữ liệu tách khỏi code, không hard-code thông tin nhạy cảm** | **CHƯA ĐẠT** — Hard-code URL `"https://www.saucedemo.com/checkout-step-one.html"` trong Page Object. | Dùng `Settings.BaseUrl` từ `appsettings.json` qua `BaseTest`, không hard-code URL trong Page Object. |
+| **6** | **Chạy được và ổn định** | **KHÔNG CHẠY ĐƯỢC** — Bản thô không biên dịch được và không đăng nhập/thêm sản phẩm trước khi vào `/checkout-step-one.html`. | Sửa lại đầy đủ theo framework, chạy `dotnet build` và `dotnet test` xác nhận XANH 100%. |
