@@ -64,7 +64,15 @@
 - PR #11 merge vào `main` -> CI run `47063358485` **XANH** (`1m19s`).
 - Demo CI đỏ -> xanh trên nhánh `fix/ci-demo-fail`:
   - Cố tình làm sai `SmokeTests.cs` -> CI run `47064262274` **ĐỎ** (`Failed: 1, Passed: 19`), lưu log tại `docs/evidence/ci-red-log.txt`.
-  - Sửa lại `SmokeTests.cs` đúng `"Swag Labs"`, ghi báo cáo `docs/ci-red-green.md`.
+  - Sửa lại `SmokeTests.cs` đúng `"Swag Labs"`, ghi báo cáo `docs/ci-red-green.md`. Đã merge qua PR #12.
+
+## Giai đoạn 5 & 6: Y10 – README, Kiểm chứng, Báo cáo tổng hợp (nhánh `docs/y10-readme-and-report`)
+- Cập nhật mô tả và topics repo bằng `gh repo edit`.
+- Viết `README.md` (kèm badge CI ở đầu trang) và `screenshots/README.md`.
+- Kiểm chứng hướng dẫn README bằng cách `git clone` sạch vào thư mục tạm trống: `dotnet restore` (1.65s), `dotnet build --no-restore` (0 Warning, 0 Error, 6.49s), `dotnet test --no-build` (`Passed: 20, Failed: 0, Duration: 1 m 2 s`).
+- Rà soát bí mật (`ghp_`, `Bearer `, `api_key`, `AIza`) trong code và git history: sạch, không lộ secret.
+- Soạn báo cáo tổng hợp `docs/bao-cao-tong-hop.md` và danh sách việc cần làm `docs/VIEC-TOI-CAN-LAM.md`.
+
 
 
 
