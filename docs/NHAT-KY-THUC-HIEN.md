@@ -57,7 +57,15 @@
 ## Giai đoạn 3: Y8 – Git nhánh, Pull Request và mô phỏng Conflict (nhánh `feature/y8-git-conflict`)
 - Tạo 2 nhánh `demo/conflict-a` và `demo/conflict-b` cùng sửa dòng 2 của `screenshots/README.md`.
 - Merge vào `feature/y8-git-conflict` gây xung đột thật (`CONFLICT (content): Merge conflict in screenshots/README.md`).
-- Giải quyết xung đột thủ công, ghi đầy đủ marker và lệnh xử lý tại `docs/git-conflict.md`.
+- Giải quyết xung đột thủ công, ghi đầy đủ marker và lệnh xử lý tại `docs/git-conflict.md`. Đã merge qua PR #10.
+
+## Giai đoạn 4: Y9 – CI/CD GitHub Actions (`feature/ci-workflow` & `fix/ci-demo-fail`)
+- Sửa lỗi CI trên Linux (`ubuntu-latest`): thêm tùy chọn Chrome headless (`--disable-gpu`, `--incognito`, `--disable-features=PasswordLeakDetection`, tắt password manager), `scrollIntoView` + chờ `Enabled` trong `BasePage.Click`, chuẩn hóa tên file screenshot bằng Regex trong `ScreenshotHelper.cs`, đặt `TestSettings__TimeoutSeconds: "15"` trong `.github/workflows/tests.yml`.
+- PR #11 merge vào `main` -> CI run `47063358485` **XANH** (`1m19s`).
+- Demo CI đỏ -> xanh trên nhánh `fix/ci-demo-fail`:
+  - Cố tình làm sai `SmokeTests.cs` -> CI run `47064262274` **ĐỎ** (`Failed: 1, Passed: 19`), lưu log tại `docs/evidence/ci-red-log.txt`.
+  - Sửa lại `SmokeTests.cs` đúng `"Swag Labs"`, ghi báo cáo `docs/ci-red-green.md`.
+
 
 
 
