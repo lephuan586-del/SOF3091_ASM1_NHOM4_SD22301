@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using OpenQA.Selenium;
 
 namespace SauceDemo.Tests.Utils
@@ -25,7 +26,8 @@ namespace SauceDemo.Tests.Utils
                 }
 
                 var timestamp = DateTime.Now.ToString("yyyyMMdd_HHmmssfff");
-                var cleanTestName = string.Join("_", testName.Split(Path.GetInvalidFileNameChars()));
+                var cleanTestName = Regex.Replace(testName, @"[^a-zA-Z0-9_\-]", "_");
+                if (cleanTestName.Length > 80) cleanTestName = cleanTestName[..80];
                 var fileName = $"{cleanTestName}_{timestamp}.png";
                 var filePath = Path.Combine(screenshotsDir, fileName);
 

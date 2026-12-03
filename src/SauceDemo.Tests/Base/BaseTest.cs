@@ -27,8 +27,15 @@ namespace SauceDemo.Tests.Base
                 options.AddArgument("--headless=new");
                 options.AddArgument("--no-sandbox");
                 options.AddArgument("--disable-dev-shm-usage");
+                options.AddArgument("--disable-gpu");
             }
+            options.AddArgument("--incognito");
+            options.AddArgument("--disable-notifications");
+            options.AddArgument("--disable-features=PasswordLeakDetection");
             options.AddArgument("--window-size=1920,1080");
+            options.AddUserProfilePreference("credentials_enable_service", false);
+            options.AddUserProfilePreference("profile.password_manager_enabled", false);
+            options.AddUserProfilePreference("profile.password_manager_leak_detection", false);
 
             Driver = new ChromeDriver(options);
             Wait = new WebDriverWait(Driver, TimeSpan.FromSeconds(Settings.TimeoutSeconds));
